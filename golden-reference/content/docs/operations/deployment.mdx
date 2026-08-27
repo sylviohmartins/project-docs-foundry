@@ -1,0 +1,21 @@
+---
+title: Deployment
+description: Example evidence-based deployment documentation.
+---
+
+This fictional project builds a container image in CI after tests and production build succeed.
+
+## Deployment sequence
+
+```mermaid
+flowchart LR
+  Commit --> Tests --> Build --> Image[Container image] --> Deploy --> Verify[Readiness verification]
+```
+
+## Verification
+
+After deployment, the pipeline checks `/health/ready` before considering the release healthy.
+
+<Callout title="Do not infer production topology">
+A Dockerfile proves how an image can be built; it does not by itself prove where or how production deploys it. Use workflow and infrastructure evidence before documenting environments or rollout behavior.
+</Callout>

@@ -1,0 +1,57 @@
+---
+title: Getting started
+description: Reach a verified local first success with the fictional Orbit Tasks API.
+---
+
+This tutorial is deliberately linear. A target project's getting-started page should provide the shortest **verified** path from a clean checkout to an observable success.
+
+## Prerequisites
+
+- Node.js 22
+- npm
+- PostgreSQL available locally
+
+## Install dependencies
+
+```bash
+npm install
+```
+
+## Configure the local environment
+
+Create `.env.local` from the repository's safe example and set only values required for local development.
+
+```dotenv
+PORT=3000
+DATABASE_URL=postgresql://localhost:5432/orbit_tasks
+QUEUE_URL=memory://local
+LOG_LEVEL=debug
+```
+
+<Callout title="Do not copy secrets">
+A real project page may document variable names and safe placeholders. Never copy credentials or production values from a repository or developer environment.
+</Callout>
+
+## Start the service
+
+```bash
+npm run dev
+```
+
+## Verify first success
+
+```bash
+curl http://localhost:3000/health/ready
+```
+
+Expected result:
+
+```json
+{"status":"ready"}
+```
+
+A real getting-started page should only state an expected result when that result is supported by code, tests, or an executed verification.
+
+## Next steps
+
+Read [Configuration](/docs/getting-started/configuration) before changing runtime settings, or continue to [Architecture](/docs/architecture) to understand the system boundaries.

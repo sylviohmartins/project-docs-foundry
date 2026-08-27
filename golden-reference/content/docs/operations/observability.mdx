@@ -1,0 +1,17 @@
+---
+title: Observability
+description: Example of documenting only observable operational interfaces.
+---
+
+## Health
+
+- `/health/live` indicates that the process is alive.
+- `/health/ready` indicates that the service is ready to receive traffic.
+
+## Logs
+
+The fictional service emits structured application logs and accepts `LOG_LEVEL` at startup.
+
+## What is intentionally absent
+
+This page does not invent dashboards, metric names, trace propagation, alert thresholds, or on-call procedures. A real observability page should include those only when repository or linked operational evidence supports them.

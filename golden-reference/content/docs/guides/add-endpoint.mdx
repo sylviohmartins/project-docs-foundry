@@ -1,0 +1,30 @@
+---
+title: Add an HTTP endpoint
+description: Example task-oriented how-to guide.
+---
+
+This guide demonstrates a **how-to**: it assumes the reader already has the project running and wants to complete one practical task.
+
+## Before you start
+
+Read [Architecture](/docs/architecture) so the change follows existing dependency boundaries.
+
+## Procedure
+
+<Steps>
+### Define the transport contract
+Add or update the route and its validated request/response schema.
+
+### Call the owning service
+Keep task rules out of the route layer.
+
+### Add behavior tests
+Cover the new contract and important failure behavior supported by the implementation.
+
+### Update reference documentation
+If the route is public, update the [API reference](/docs/reference/api) from the real route/schema declarations.
+</Steps>
+
+<Callout title="Golden-reference boundary">
+The procedure demonstrates documentation style. A target repository may use a completely different architecture; follow its evidence rather than this example's layering.
+</Callout>

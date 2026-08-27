@@ -1,0 +1,67 @@
+---
+title: API reference
+description: Example contract-first HTTP reference.
+---
+
+Base path: `/api/v1`.
+
+## Create a task
+
+`POST /tasks`
+
+Request:
+
+```json
+{
+  "title": "Prepare release notes"
+}
+```
+
+Response:
+
+```json
+{
+  "id": "task_123",
+  "title": "Prepare release notes",
+  "status": "pending"
+}
+```
+
+## Request examples
+
+<Tabs defaultValue="curl">
+
+<TabsList>
+  <TabsTab value="curl">curl</TabsTab>
+  <TabsTab value="javascript">JavaScript</TabsTab>
+</TabsList>
+
+<TabsPanel value="curl">
+
+```bash
+curl -X POST http://localhost:3000/api/v1/tasks \
+  -H "content-type: application/json" \
+  -d '{"title":"Prepare release notes"}'
+```
+
+</TabsPanel>
+
+<TabsPanel value="javascript">
+
+```js
+await fetch("http://localhost:3000/api/v1/tasks", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ title: "Prepare release notes" }),
+});
+```
+
+</TabsPanel>
+
+</Tabs>
+
+## Get a task
+
+`GET /tasks/:id`
+
+A target project's API reference must derive paths, methods, parameters, response shapes, authorization requirements, and errors from route declarations, schemas, generated specs, or tests. Never fill missing contract details from convention.

@@ -1,0 +1,13 @@
+{
+  "title": "Orbit Tasks API",
+  "pages": [
+    "index",
+    "getting-started",
+    "architecture",
+    "development",
+    "guides",
+    "reference",
+    "operations",
+    "troubleshooting"
+  ]
+}

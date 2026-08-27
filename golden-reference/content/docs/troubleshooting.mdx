@@ -1,0 +1,28 @@
+---
+title: Troubleshooting
+description: Example symptom-driven troubleshooting guidance.
+---
+
+Troubleshooting should start from an observable symptom, not a speculative list of everything that could fail.
+
+## Service starts but readiness fails
+
+**Symptom:** `/health/ready` does not return a ready status.
+
+**Check:**
+
+1. Confirm PostgreSQL is reachable using the configured `DATABASE_URL`.
+2. Confirm the queue adapter can initialize with `QUEUE_URL`.
+3. Inspect startup logs for the first dependency initialization failure.
+
+**Resolution:** correct the failing local dependency or configuration, then restart the service and repeat the readiness check.
+
+## `POST /api/v1/tasks` fails locally
+
+**Check:**
+
+1. Confirm the service is listening on the configured `PORT`.
+2. Confirm the request matches the documented JSON contract.
+3. Run the relevant HTTP/integration tests to distinguish contract failures from environment failures.
+
+A target-project troubleshooting page should include only failure modes whose checks and remedies are grounded in evidence.

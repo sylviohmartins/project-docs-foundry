@@ -1,0 +1,34 @@
+---
+title: Orbit Tasks API
+description: Golden-reference overview for a fictional task service.
+---
+
+<Callout title="Golden reference">
+Orbit Tasks API is fictional. Reuse this page's structure and quality bar, never its project facts.
+</Callout>
+
+Orbit Tasks API demonstrates how a project overview should orient three readers: someone starting locally, a maintainer learning the system shape, and an agent that needs verified project boundaries before making changes.
+
+## What the service does
+
+The service accepts task creation requests, stores task state, and publishes an event after a task is accepted. Its public HTTP contract is intentionally small so the documentation can focus on documentation structure rather than product complexity.
+
+## System shape
+
+```mermaid
+flowchart LR
+  Client[API client] --> HTTP[HTTP API]
+  HTTP --> Service[Task service]
+  Service --> DB[(PostgreSQL)]
+  Service --> Queue[Queue adapter]
+```
+
+The diagram answers one question: **which runtime components participate in the primary task-creation path?**
+
+## Choose your next step
+
+- New to the project: continue to [Getting started](/docs/getting-started).
+- Need to understand boundaries: read [Architecture](/docs/architecture).
+- Changing code: use [Development](/docs/development) and [Testing](/docs/development/testing).
+- Integrating with the service: use the [API reference](/docs/reference/api).
+- Operating the service: start with [Deployment](/docs/operations/deployment) and [Observability](/docs/operations/observability).

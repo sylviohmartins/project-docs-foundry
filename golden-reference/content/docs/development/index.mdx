@@ -1,0 +1,34 @@
+---
+title: Development
+description: Example maintainer workflow and repository-navigation guidance.
+---
+
+Use this page for repository-specific maintainer workflows that do not belong in the first-run tutorial.
+
+## Daily commands
+
+| Task | Command |
+| --- | --- |
+| Start development server | `npm run dev` |
+| Run tests | `npm test` |
+| Build production artifact | `npm run build` |
+
+## Change workflow
+
+<Steps>
+### Locate the owning boundary
+Start from the route, command, event handler, or exported API that owns the behavior.
+
+### Change the smallest responsible module
+Keep transport, domain, and infrastructure responsibilities in their existing boundaries.
+
+### Run focused tests
+Run the nearest relevant tests before the full project validation suite.
+
+### Run project gates
+Use the repository's actual lint, typecheck, test, and build commands.
+</Steps>
+
+## Repository map
+
+A real page should explain only directories that matter to maintainers. Avoid a mechanically generated tree with no responsibilities attached.

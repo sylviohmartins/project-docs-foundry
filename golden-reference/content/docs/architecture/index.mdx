@@ -1,0 +1,36 @@
+---
+title: Architecture
+description: Boundaries, responsibilities, and dependency direction in the fictional example.
+---
+
+This page explains **why the system is divided the way it is**. It does not repeat the repository tree file-by-file.
+
+## Components
+
+| Component | Responsibility | Depends on |
+| --- | --- | --- |
+| HTTP API | Parse requests and map responses | Task service |
+| Task service | Apply task rules and coordinate persistence/event publication | Repository, queue adapter |
+| PostgreSQL repository | Persist and read task state | PostgreSQL driver |
+| Queue adapter | Publish accepted-task events | Queue client |
+
+## Dependency direction
+
+The HTTP layer calls the task service. The task service owns orchestration and talks to interfaces for persistence and event delivery. Infrastructure adapters implement those interfaces.
+
+```mermaid
+flowchart TD
+  HTTP[HTTP routes] --> Domain[Task service]
+  Domain --> Repo[Repository interface]
+  Domain --> Events[Queue interface]
+  Repo --> PG[PostgreSQL adapter]
+  Events --> Q[Queue adapter]
+```
+
+## Boundaries that matter
+
+- HTTP concerns stay outside task rules.
+- Persistence details stay behind the repository boundary.
+- Event delivery details stay behind the queue adapter.
+
+A target-project architecture page should preserve the project's actual terminology rather than forcing this layering model onto it.

@@ -1,0 +1,13 @@
+---
+title: Environment variables
+description: Example exact-reference page for supported configuration keys.
+---
+
+| Name | Required | Scope | Purpose | Safe example |
+| --- | --- | --- | --- | --- |
+| `PORT` | No | Runtime | HTTP listen port | `3000` |
+| `DATABASE_URL` | Yes | Runtime | PostgreSQL connection | `postgresql://localhost:5432/orbit_tasks` |
+| `QUEUE_URL` | Yes | Runtime | Queue adapter endpoint | `memory://local` |
+| `LOG_LEVEL` | No | Runtime | Logging verbosity | `info` |
+
+Do not publish real values from `.env`, CI secrets, cloud consoles, or developer machines.

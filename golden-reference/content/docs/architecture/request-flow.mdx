@@ -1,0 +1,28 @@
+---
+title: Task creation flow
+description: Example sequence documentation for one evidenced runtime path.
+---
+
+This page isolates a single high-value flow instead of putting every interaction into one architecture diagram.
+
+## `POST /api/v1/tasks`
+
+```mermaid
+sequenceDiagram
+  participant C as Client
+  participant A as HTTP API
+  participant S as Task service
+  participant D as PostgreSQL
+  participant Q as Queue
+  C->>A: POST /api/v1/tasks
+  A->>S: createTask(input)
+  S->>D: INSERT task
+  D-->>S: persisted task
+  S->>Q: publish task.created
+  S-->>A: created task
+  A-->>C: 201 Created
+```
+
+## Failure boundaries
+
+A real project page should document only failures that are visible in source contracts or tests. Do not infer retry behavior, transactionality, ordering guarantees, or idempotency from the presence of a queue alone.

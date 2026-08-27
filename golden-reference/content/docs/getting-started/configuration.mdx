@@ -1,0 +1,23 @@
+---
+title: Configuration
+description: Example of a concise runtime-configuration page.
+---
+
+Orbit Tasks API reads runtime configuration from environment variables.
+
+## Configuration table
+
+| Variable | Required | Purpose | Safe local example |
+| --- | --- | --- | --- |
+| `PORT` | No | HTTP listen port | `3000` |
+| `DATABASE_URL` | Yes | PostgreSQL connection string | `postgresql://localhost:5432/orbit_tasks` |
+| `QUEUE_URL` | Yes | Queue adapter endpoint | `memory://local` |
+| `LOG_LEVEL` | No | Logging verbosity | `debug` |
+
+## Precedence
+
+The fictional service reads process environment values at startup. This golden page does not claim runtime reload support.
+
+<Callout title="Target-project rule">
+Only document defaults, precedence, required/optional status, and reload behavior when repository evidence establishes them.
+</Callout>

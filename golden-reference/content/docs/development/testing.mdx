@@ -1,0 +1,20 @@
+---
+title: Testing
+description: Example of documenting test scope, commands, and confidence boundaries.
+---
+
+## Test matrix
+
+| Scope | Purpose | Example command |
+| --- | --- | --- |
+| Unit | Task rules in isolation | `npm test -- task-service` |
+| Integration | Repository and HTTP boundaries | `npm test -- integration` |
+| Full suite | Pre-merge confidence | `npm test` |
+
+## What tests prove
+
+Tests are evidence for the behavior they execute. They are not automatically proof of production deployment topology or infrastructure configuration.
+
+## Before opening a change
+
+Run the smallest relevant test first, then the repository's complete required gate. A target-project page should name only commands that exist in manifests, scripts, workflows, or contributor instructions.
